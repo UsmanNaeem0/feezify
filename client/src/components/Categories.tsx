@@ -56,7 +56,7 @@ export default function Categories() {
             {categories.map((category, index) => (
               <Link
                 key={category.id}
-                href={`/#shop`}
+                href={`/category/${category.slug}`}
                 data-testid={`link-category-${category.id}`}
                 className="block"
               >
