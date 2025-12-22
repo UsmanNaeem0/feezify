@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "wouter";
 import { Loader2 } from "lucide-react";
 import { useCategories } from "@/lib/api";
 import faceCareImg from "@assets/generated_images/Face_care_category_image_99c2506d.png";
@@ -53,14 +54,19 @@ export default function Categories() {
         {categories && categories.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {categories.map((category, index) => (
-              <motion.div
+              <Link
                 key={category.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative overflow-hidden rounded-lg cursor-pointer hover-elevate active-elevate-2"
-                data-testid={`category-card-${category.id}`}
+                href={`/#shop`}
+                data-testid={`link-category-${category.id}`}
+                className="block"
               >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group relative overflow-hidden rounded-lg cursor-pointer hover-elevate active-elevate-2 h-full"
+                  data-testid={`category-card-${category.id}`}
+                >
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={categoryImages[category.name] || faceCareImg}
@@ -88,7 +94,8 @@ export default function Categories() {
                     </motion.div>
                   </div>
                 </div>
-              </motion.div>
+                </motion.div>
+              </Link>
             ))}
           </div>
         )}

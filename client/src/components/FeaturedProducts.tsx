@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "wouter";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -70,15 +71,16 @@ export default function FeaturedProducts() {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
               >
-                <Card className="group hover-elevate active-elevate-2 transition-all duration-300 overflow-hidden h-full flex flex-col" data-testid={`card-product-${product.id}`}>
-                  <CardHeader className="p-0 relative overflow-hidden">
-                    <div className="relative aspect-square overflow-hidden bg-secondary/30">
-                      <img
-                        src={productImages[product.name] || faceCreamImg}
-                        alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        data-testid={`img-product-${product.id}`}
-                      />
+                <Link href={`/product/${product.id}`} data-testid={`link-product-${product.id}`}>
+                  <Card className="group hover-elevate active-elevate-2 transition-all duration-300 overflow-hidden h-full flex flex-col cursor-pointer" data-testid={`card-product-${product.id}`}>
+                    <CardHeader className="p-0 relative overflow-hidden">
+                      <div className="relative aspect-square overflow-hidden bg-secondary/30">
+                        <img
+                          src={productImages[product.name] || faceCreamImg}
+                          alt={product.name}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          data-testid={`img-product-${product.id}`}
+                        />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                     {product.originalPrice && (
@@ -114,7 +116,8 @@ export default function FeaturedProducts() {
                       Add to Cart
                     </Button>
                   </CardFooter>
-                </Card>
+                  </Card>
+                </Link>
               </motion.div>
             ))}
           </div>
