@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/Honey_milk_blend_hero_background_ae27868b.png";
 
