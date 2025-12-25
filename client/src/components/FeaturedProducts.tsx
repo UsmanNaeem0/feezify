@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "wouter";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingCart, Loader2 } from "lucide-react";
+import { ShoppingCart, Loader2, Heart, Eye } from "lucide-react";
 import { useFeaturedProducts } from "@/lib/api";
 import faceCreamImg from "@assets/generated_images/Luxury_face_cream_jar_8c6c95d9.png";
 import serumImg from "@assets/generated_images/Honey_serum_bottle_50b3d3cc.png";
@@ -21,7 +21,7 @@ const productImages: Record<string, string> = {
 
 export default function FeaturedProducts() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const { data: products, isLoading, error } = useFeaturedProducts();
 
   return (
@@ -63,61 +63,81 @@ export default function FeaturedProducts() {
         )}
 
         {products && products.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {products.map((product, index) => (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Link href={`/product/${product.id}`} data-testid={`link-product-${product.id}`}>
-                  <Card className="group hover-elevate active-elevate-2 transition-all duration-300 overflow-hidden h-full flex flex-col cursor-pointer" data-testid={`card-product-${product.id}`}>
-                    <CardHeader className="p-0 relative overflow-hidden">
-                      <div className="relative aspect-square overflow-hidden bg-secondary/30">
-                        <img
-                          src={productImages[product.name] || faceCreamImg}
-                          alt={product.name}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                          data-testid={`img-product-${product.id}`}
-                        />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <Card className="group border-none shadow-none bg-transparent h-full flex flex-col relative" data-testid={`card-product-${product.id}`}>
+                  <CardHeader className="p-0 mb-4 relative overflow-hidden rounded-2xl bg-white/50 aspect-[4/5]">
+                    <Link href={`/product/${product.id}`} className="block w-full h-full">
+                      <img
+                        src={productImages[product.name] || faceCreamImg}
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        data-testid={`img-product-${product.id}`}
+                      />
+                    </Link>
+                    
+                    {/* Action Buttons Overlay */}
+                    <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 transform translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                      <Button size="icon" variant="secondary" className="rounded-full w-10 h-10 shadow-lg hover:bg-primary hover:text-primary-foreground transition-colors">
+                        <Heart className="w-5 h-5" />
+                      </Button>
+                      <Link href={`/product/${product.id}`}>
+                        <Button size="icon" variant="secondary" className="rounded-full w-10 h-10 shadow-lg hover:bg-primary hover:text-primary-foreground transition-colors">
+                          <Eye className="w-5 h-5" />
+                        </Button>
+                      </Link>
                     </div>
+
                     {product.originalPrice && (
-                      <Badge className="absolute top-3 right-3 bg-primary text-primary-foreground" data-testid={`badge-sale-${product.id}`}>
-                        Sale
-                      </Badge>
+                      <div className="absolute top-4 left-4">
+                        <Badge className="bg-primary text-primary-foreground font-bold px-3 py-1">
+                          SAVE ${(product.originalPrice - product.price).toFixed(2)}
+                        </Badge>
+                      </div>
                     )}
+
+                    {/* Quick Add Button */}
+                    <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                      <Button 
+                        className="w-full bg-foreground hover:bg-primary text-background hover:text-primary-foreground rounded-full py-6 font-semibold shadow-xl transition-all duration-300"
+                        data-testid={`button-add-to-cart-${product.id}`}
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Quick Add
+                      </Button>
+                    </div>
                   </CardHeader>
-                  <CardContent className="p-4 md:p-6 flex-1">
-                    <h3 className="font-serif text-lg md:text-xl font-semibold text-foreground mb-2 line-clamp-2" data-testid={`text-product-name-${product.id}`}>
-                      {product.name}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2" data-testid={`text-product-description-${product.id}`}>
-                      {product.description}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-lg text-primary" data-testid={`text-product-price-${product.id}`}>
-                        ${product.price}
-                      </span>
-                      {product.originalPrice && (
-                        <span className="text-sm text-muted-foreground line-through" data-testid={`text-product-original-price-${product.id}`}>
-                          ${product.originalPrice}
+                  <CardContent className="p-0 text-center flex-1 flex flex-col">
+                    <div className="flex justify-center gap-1 mb-2">
+                      {[...Array(5)].map((_, i) => (
+                        <div key={i} className="w-3 h-3 text-primary fill-current">★</div>
+                      ))}
+                    </div>
+                    <Link href={`/product/${product.id}`}>
+                      <h3 className="font-serif text-xl text-foreground mb-2 hover:text-primary transition-colors cursor-pointer" data-testid={`text-product-name-${product.id}`}>
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <div className="mt-auto">
+                      <div className="flex items-center justify-center gap-3">
+                        <span className="text-xl font-bold text-primary" data-testid={`text-product-price-${product.id}`}>
+                          ${product.price.toFixed(2)}
                         </span>
-                      )}
+                        {product.originalPrice && (
+                          <span className="text-base text-muted-foreground line-through font-medium" data-testid={`text-product-original-price-${product.id}`}>
+                            ${product.originalPrice.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </CardContent>
-                  <CardFooter className="p-4 md:p-6 pt-0">
-                    <Button
-                      className="w-full bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground transition-all duration-300"
-                      data-testid={`button-add-to-cart-${product.id}`}
-                    >
-                      <ShoppingCart className="w-4 h-4 mr-2" />
-                      Add to Cart
-                    </Button>
-                  </CardFooter>
-                  </Card>
-                </Link>
+                </Card>
               </motion.div>
             ))}
           </div>

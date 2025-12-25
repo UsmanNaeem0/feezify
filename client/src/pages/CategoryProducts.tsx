@@ -2,10 +2,10 @@ import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingCart, ChevronLeft, Loader2 } from "lucide-react";
+import { ShoppingCart, ChevronLeft, Loader2, Heart, Eye } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useProducts, useCategories } from "@/lib/api";
@@ -24,7 +24,7 @@ const productImages: Record<string, string> = {
 export default function CategoryProducts() {
   const [match, params] = useRoute("/category/:slug");
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const { data: allProducts, isLoading: productsLoading } = useProducts();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
 
@@ -37,142 +37,161 @@ export default function CategoryProducts() {
 
   if (isLoading) {
     return (
-      <>
+      <div className="min-h-screen bg-[#FFF8E7]">
         <Navigation />
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-secondary/20 to-background">
+        <div className="flex items-center justify-center py-40">
           <Loader2 className="w-12 h-12 text-primary animate-spin" />
         </div>
         <Footer />
-      </>
+      </div>
     );
   }
 
   if (!category) {
     return (
-      <>
+      <div className="min-h-screen bg-[#FFF8E7]">
         <Navigation />
-        <div className="min-h-screen bg-gradient-to-b from-background via-secondary/20 to-background py-16">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="font-serif text-4xl font-bold text-foreground mb-4">Category Not Found</h1>
-            <p className="text-muted-foreground mb-8">The category you're looking for doesn't exist.</p>
-            <Link href="/#shop">
-              <Button className="bg-gradient-to-r from-primary to-amber-400 text-primary-foreground">Back to Shop</Button>
-            </Link>
-          </div>
+        <div className="container mx-auto px-4 py-40 text-center">
+          <h1 className="font-serif text-4xl font-bold text-[#3E2723] mb-4">Category Not Found</h1>
+          <Link href="/">
+            <Button className="bg-[#F6C76B] hover:bg-[#E5B65A] text-[#3E2723]">Back Home</Button>
+          </Link>
         </div>
         <Footer />
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="min-h-screen bg-[#FFF8E7]">
       <Navigation />
-      <main ref={ref} className="min-h-screen bg-gradient-to-b from-background via-secondary/10 to-background relative overflow-hidden">
-        {/* Decorative Elements */}
-        <div className="absolute top-20 right-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-40 left-10 w-40 h-40 bg-amber-400/10 rounded-full blur-3xl"></div>
+      
+      <main ref={ref} className="pt-32 pb-20 relative overflow-hidden">
+        {/* Decorative Honey Drops */}
+        <div className="absolute top-40 right-[-50px] w-64 h-64 bg-[#F6C76B]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-[-50px] w-80 h-80 bg-[#FDF3E6] rounded-full blur-3xl"></div>
 
-        <div className="container mx-auto px-4 py-12 md:py-20 relative z-10">
-          {/* Back Button */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.4 }}
-            className="mb-12"
-          >
-            <Link href="/#shop">
-              <Button variant="ghost" className="gap-2 text-muted-foreground hover:text-foreground" data-testid="button-back-to-shop">
-                <ChevronLeft className="w-4 h-4" />
-                Back to Shop
-              </Button>
+        <div className="container mx-auto px-4 relative z-10">
+          {/* Breadcrumbs/Back */}
+          <div className="mb-12">
+            <Link href="/" className="inline-flex items-center text-[#3E2723]/60 hover:text-[#F6C76B] transition-colors gap-2 text-sm font-medium">
+              <ChevronLeft className="w-4 h-4" />
+              Back to Home
             </Link>
-          </motion.div>
+          </div>
 
           {/* Category Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="mb-16 text-center"
           >
-            <span className="text-primary font-semibold text-sm uppercase tracking-widest">Collection</span>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 mb-4" data-testid={`text-category-title-${params?.slug}`}>
+            <Badge variant="outline" className="border-[#F6C76B] text-[#F6C76B] mb-4 uppercase tracking-widest px-4 py-1">
+              Natural Skincare
+            </Badge>
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#3E2723] mb-6">
               {category.name}
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto" data-testid={`text-category-description-${params?.slug}`}>
+            <p className="text-[#3E2723]/70 text-lg max-w-2xl mx-auto leading-relaxed">
               {category.description}
             </p>
           </motion.div>
 
           {/* Products Grid */}
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-              {filteredProducts.map((product, index) => (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                >
-                  <Link href={`/product/${product.id}`} data-testid={`link-product-${product.id}`}>
-                    <Card className="group hover-elevate active-elevate-2 transition-all duration-300 overflow-hidden h-full flex flex-col cursor-pointer" data-testid={`card-product-${product.id}`}>
-                      <CardHeader className="p-0 relative overflow-hidden">
-                        <div className="relative aspect-square overflow-hidden bg-secondary/30">
-                          <img
-                            src={productImages[product.name] || faceCreamImg}
-                            alt={product.name}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                            data-testid={`img-product-${product.id}`}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        </div>
-                        {product.originalPrice && (
-                          <Badge className="absolute top-3 right-3 bg-primary text-primary-foreground" data-testid={`badge-sale-${product.id}`}>
-                            Sale
-                          </Badge>
-                        )}
-                      </CardHeader>
-                      <CardContent className="p-4 md:p-6 flex-1">
-                        <h3 className="font-serif text-lg md:text-xl font-semibold text-foreground mb-2 line-clamp-2" data-testid={`text-product-name-${product.id}`}>
-                          {product.name}
-                        </h3>
-                        <p className="text-sm text-muted-foreground mb-4 line-clamp-2" data-testid={`text-product-description-${product.id}`}>
-                          {product.description}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-lg text-primary" data-testid={`text-product-price-${product.id}`}>
-                            ${product.price}
-                          </span>
-                          {product.originalPrice && (
-                            <span className="text-sm text-muted-foreground line-through" data-testid={`text-product-original-price-${product.id}`}>
-                              ${product.originalPrice}
-                            </span>
-                          )}
-                        </div>
-                      </CardContent>
-                      <CardFooter className="p-4 md:p-6 pt-0">
-                        <Button
-                          className="w-full bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground transition-all duration-300"
-                          data-testid={`button-add-to-cart-${product.id}`}
-                        >
-                          <ShoppingCart className="w-4 h-4 mr-2" />
-                          Add to Cart
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {filteredProducts.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <Card className="group border-none shadow-none bg-transparent h-full flex flex-col relative" data-testid={`card-product-${product.id}`}>
+                  <CardHeader className="p-0 mb-4 relative overflow-hidden rounded-2xl bg-white/50 aspect-[4/5]">
+                    <Link href={`/product/${product.id}`} className="block w-full h-full">
+                      <img
+                        src={productImages[product.name] || faceCreamImg}
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    </Link>
+                    
+                    {/* Action Buttons Overlay */}
+                    <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 transform translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                      <Button size="icon" variant="secondary" className="rounded-full w-10 h-10 shadow-lg hover:bg-[#F6C76B] hover:text-[#3E2723] transition-colors">
+                        <Heart className="w-5 h-5" />
+                      </Button>
+                      <Link href={`/product/${product.id}`}>
+                        <Button size="icon" variant="secondary" className="rounded-full w-10 h-10 shadow-lg hover:bg-[#F6C76B] hover:text-[#3E2723] transition-colors">
+                          <Eye className="w-5 h-5" />
                         </Button>
-                      </CardFooter>
-                    </Card>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20" data-testid="empty-products">
-              <p className="text-muted-foreground text-lg">No products in this category yet.</p>
+                      </Link>
+                    </div>
+
+                    {product.originalPrice && (
+                      <div className="absolute top-4 left-4">
+                        <Badge className="bg-[#F6C76B] text-[#3E2723] font-bold px-3 py-1">
+                          SAVE ${(product.originalPrice - product.price).toFixed(2)}
+                        </Badge>
+                      </div>
+                    )}
+
+                    {/* Quick Add Button */}
+                    <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                      <Button 
+                        className="w-full bg-[#3E2723] hover:bg-[#F6C76B] text-white hover:text-[#3E2723] rounded-full py-6 font-semibold shadow-xl transition-all duration-300"
+                        data-testid={`button-add-to-cart-${product.id}`}
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Quick Add
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-0 text-center flex-1 flex flex-col">
+                    <div className="flex justify-center gap-1 mb-2">
+                      {[...Array(5)].map((_, i) => (
+                        <div key={i} className="w-3 h-3 text-[#F6C76B] fill-current">★</div>
+                      ))}
+                    </div>
+                    <Link href={`/product/${product.id}`}>
+                      <h3 className="font-serif text-xl text-[#3E2723] mb-2 hover:text-[#F6C76B] transition-colors cursor-pointer">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <div className="mt-auto">
+                      <div className="flex items-center justify-center gap-3">
+                        <span className="text-xl font-bold text-[#F6C76B]">
+                          ${product.price.toFixed(2)}
+                        </span>
+                        {product.originalPrice && (
+                          <span className="text-base text-[#3E2723]/40 line-through font-medium">
+                            ${product.originalPrice.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && (
+            <div className="text-center py-20 bg-white/30 rounded-3xl border-2 border-dashed border-[#F6C76B]/20">
+              <p className="text-[#3E2723]/50 text-xl font-serif italic">
+                Our craftsmen are currently preparing new treasures for this collection...
+              </p>
+              <Link href="/">
+                <Button variant="link" className="text-[#F6C76B] mt-4 font-bold text-lg">
+                  Explore Best Sellers
+                </Button>
+              </Link>
             </div>
           )}
         </div>
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
