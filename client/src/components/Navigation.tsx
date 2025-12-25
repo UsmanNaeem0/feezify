@@ -51,7 +51,7 @@ export default function Navigation() {
 
             <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
               {menuItems.map((item) => (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
                   className="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group"
@@ -59,7 +59,7 @@ export default function Navigation() {
                 >
                   {item.label}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -72,6 +72,7 @@ export default function Navigation() {
               </Button>
               <Button
                 className="hidden md:flex bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground transition-all duration-300"
+                onClick={() => window.location.href = "/#products"}
                 data-testid="button-shop-now"
               >
                 Shop Now
@@ -102,22 +103,28 @@ export default function Navigation() {
           >
             <div className="flex flex-col items-center justify-center h-full space-y-8 pt-20">
               {menuItems.map((item, index) => (
-                <motion.a
+                <motion.div
                   key={item.label}
-                  href={item.href}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                  data-testid={`mobile-link-${item.label.toLowerCase()}`}
                 >
-                  {item.label}
-                </motion.a>
+                  <Link
+                    href={item.href}
+                    className="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                    data-testid={`mobile-link-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
               ))}
               <Button
                 className="bg-gradient-to-r from-primary to-amber-400 text-primary-foreground px-8 py-6 text-lg"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  window.location.href = "/#products";
+                }}
                 data-testid="mobile-button-shop-now"
               >
                 Shop Now

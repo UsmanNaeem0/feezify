@@ -28,15 +28,20 @@ export default function Footer() {
               Quick Links
             </h3>
             <ul className="space-y-2">
-              {["Shop", "About", "Contact", "FAQs"].map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
+              {[
+                { label: "Shop", href: "/#products" },
+                { label: "About", href: "/#about" },
+                { label: "Contact", href: "/#contact" },
+                { label: "FAQs", href: "#" }
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                    data-testid={`link-footer-${item.toLowerCase()}`}
+                    data-testid={`link-footer-${item.label.toLowerCase()}`}
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
