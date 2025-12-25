@@ -33,6 +33,13 @@ export default function CategoryProducts() {
   const category = categories?.find((c) => c.slug === params?.slug);
   const filteredProducts = allProducts?.filter((p) => p.category === params?.slug) || [];
 
+  // Cleanup logs
+  if (allProducts && params?.slug) {
+    console.log("Debug - URL Slug:", params.slug);
+    console.log("Debug - All Categories:", categories?.map(c => c.slug));
+    console.log("Debug - Product Categories:", Array.from(new Set(allProducts.map(p => p.category))));
+  }
+
   const isLoading = productsLoading || categoriesLoading;
 
   if (isLoading) {
@@ -89,10 +96,10 @@ export default function CategoryProducts() {
             <Badge variant="outline" className="border-[#F6C76B] text-[#F6C76B] mb-4 uppercase tracking-widest px-4 py-1">
               Natural Skincare
             </Badge>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#3E2723] mb-6">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#3E2723] mb-6" data-testid={`text-category-title-${params?.slug}`}>
               {category.name}
             </h1>
-            <p className="text-[#3E2723]/70 text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#3E2723]/70 text-lg max-w-2xl mx-auto leading-relaxed" data-testid={`text-category-description-${params?.slug}`}>
               {category.description}
             </p>
           </motion.div>

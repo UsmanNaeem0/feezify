@@ -57,6 +57,7 @@ export default function Categories() {
               <Link
                 key={category.id}
                 href={`/category/${category.slug}`}
+                onClick={() => console.log("Navigating to category:", category.slug)}
                 data-testid={`link-category-${category.id}`}
                 className="block"
               >

@@ -73,7 +73,7 @@ export default function FeaturedProducts() {
               >
                 <Card className="group border-none shadow-none bg-transparent h-full flex flex-col relative" data-testid={`card-product-${product.id}`}>
                   <CardHeader className="p-0 mb-4 relative overflow-hidden rounded-2xl bg-white/50 aspect-[4/5]">
-                    <Link href={`/product/${product.id}`} className="block w-full h-full">
+                    <Link href={`/product/${product.id}`} className="block w-full h-full" data-testid={`link-product-img-${product.id}`}>
                       <img
                         src={productImages[product.name] || faceCreamImg}
                         alt={product.name}
