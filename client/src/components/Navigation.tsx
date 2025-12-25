@@ -18,9 +18,9 @@ export default function Navigation() {
 
   const menuItems = [
     { label: "Home", href: "/" },
-    { label: "Shop", href: "#shop" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Shop", href: "/#products" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (

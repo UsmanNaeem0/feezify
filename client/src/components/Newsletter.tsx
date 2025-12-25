@@ -49,6 +49,7 @@ export default function Newsletter() {
 
   return (
     <section
+      id="contact"
       ref={ref}
       className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 via-background to-amber-400/5 relative overflow-hidden"
       data-testid="section-newsletter"

@@ -2,7 +2,6 @@ import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import FeaturedProducts from "@/components/FeaturedProducts";
-import Categories from "@/components/Categories";
 import WhyChoose from "@/components/WhyChoose";
 import Testimonials from "@/components/Testimonials";
 import Newsletter from "@/components/Newsletter";
@@ -16,7 +15,6 @@ export default function Home() {
         <Hero />
         <About />
         <FeaturedProducts />
-        <Categories />
         <WhyChoose />
         <Testimonials />
         <Newsletter />
