@@ -18,9 +18,9 @@ export default function Navigation() {
 
   const menuItems = [
     { label: "Home", href: "/" },
-    { label: "Shop", href: "/#products" },
-    { label: "About", href: "/#about" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Shop", href: "#products" },
+    { label: "About", href: "#about" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -51,7 +51,7 @@ export default function Navigation() {
 
             <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
               {menuItems.map((item) => (
-                <Link
+                <a
                   key={item.label}
                   href={item.href}
                   className="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group"
@@ -59,7 +59,7 @@ export default function Navigation() {
                 >
                   {item.label}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -70,13 +70,14 @@ export default function Navigation() {
                   0
                 </span>
               </Button>
-              <Button
-                className="hidden md:flex bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground transition-all duration-300"
-                onClick={() => window.location.href = "/#products"}
-                data-testid="button-shop-now"
-              >
-                Shop Now
-              </Button>
+              <a href="#products" className="hidden md:block">
+                <Button
+                  className="bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground transition-all duration-300"
+                  data-testid="button-shop-now"
+                >
+                  Shop Now
+                </Button>
+              </a>
               <Button
                 variant="ghost"
                 size="icon"
@@ -109,26 +110,28 @@ export default function Navigation() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Link
+                  <a
                     href={item.href}
                     className="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
                     data-testid={`mobile-link-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
-              <Button
-                className="bg-gradient-to-r from-primary to-amber-400 text-primary-foreground px-8 py-6 text-lg"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  window.location.href = "/#products";
-                }}
-                data-testid="mobile-button-shop-now"
+              <a
+                href="#products"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full max-w-xs"
               >
-                Shop Now
-              </Button>
+                <Button
+                  className="w-full bg-gradient-to-r from-primary to-amber-400 text-primary-foreground px-8 py-6 text-lg"
+                  data-testid="mobile-button-shop-now"
+                >
+                  Shop Now
+                </Button>
+              </a>
             </div>
           </motion.div>
         )}

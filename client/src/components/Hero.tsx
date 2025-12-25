@@ -90,21 +90,25 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
           >
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
-              data-testid="button-explore-collection"
-            >
-              Explore Collection
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 text-lg backdrop-blur-sm bg-background/50 w-full sm:w-auto transition-all duration-300"
-              data-testid="button-shop-now-hero"
-            >
-              Shop Now
-            </Button>
+            <Link href="/#products">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+                data-testid="button-explore-collection"
+              >
+                Explore Collection
+              </Button>
+            </Link>
+            <Link href="/#products">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 text-lg backdrop-blur-sm bg-background/50 w-full sm:w-auto transition-all duration-300"
+                data-testid="button-shop-now-hero"
+              >
+                Shop Now
+              </Button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>
