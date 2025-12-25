@@ -127,11 +127,11 @@ export default function FeaturedProducts() {
                     <div className="mt-auto">
                       <div className="flex items-center justify-center gap-3">
                         <span className="text-xl font-bold text-primary" data-testid={`text-product-price-${product.id}`}>
-                          ${product.price.toFixed(2)}
+                          ${Number(product.price).toFixed(2)}
                         </span>
                         {product.originalPrice && (
                           <span className="text-base text-muted-foreground line-through font-medium" data-testid={`text-product-original-price-${product.id}`}>
-                            ${product.originalPrice.toFixed(2)}
+                            ${Number(product.originalPrice).toFixed(2)}
                           </span>
                         )}
                       </div>

@@ -161,11 +161,11 @@ export default function CategoryProducts() {
                     <div className="mt-auto">
                       <div className="flex items-center justify-center gap-3">
                         <span className="text-xl font-bold text-[#F6C76B]">
-                          ${product.price.toFixed(2)}
+                          ${Number(product.price).toFixed(2)}
                         </span>
                         {product.originalPrice && (
                           <span className="text-base text-[#3E2723]/40 line-through font-medium">
-                            ${product.originalPrice.toFixed(2)}
+                            ${Number(product.originalPrice).toFixed(2)}
                           </span>
                         )}
                       </div>
